@@ -30,17 +30,6 @@ import ListServicePage from './pages/ListServicePage';
 import AdminTherapyManagement from './pages/AdminTherapyManagement';
 import AdminTherapyContentEditor from './pages/AdminTherapyContentEditor';
 
-// Therapy Module Components
-import MindfulnessModule from './pages/modules/MindfulnessModule';
-import GratitudeModule from './pages/modules/GratitudeModule';
-import RelaxationMusicModule from './pages/modules/RelaxationMusicModule';
-import TetrisTherapyModule from './pages/modules/TetrisTherapyModule';
-import ArtTherapyModule from './pages/modules/ArtTherapyModule';
-import CBTModule from './pages/modules/CBTModule';
-import StressManagementModule from './pages/modules/StressManagementModule';
-import ExposureTherapyModule from './pages/modules/ExposureTherapyModule';
-import VideoTherapyModule from './pages/modules/VideoTherapyModule';
-import ACTModule from './pages/modules/ACTModule';
 
 // Components
 import Navbar from './components/Navbar';
@@ -90,37 +79,9 @@ function App() {
           <Route path="/therapy-modules" element={
             user?.role === 'patient' ? <TherapyModules /> : <Navigate to="/dashboard" />
           } />
-          
-          {/* Individual Therapy Module Routes */}
-          <Route path="/therapy-modules/mindfulness" element={
-            user?.role === 'patient' ? <MindfulnessModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/gratitude" element={
-            user?.role === 'patient' ? <GratitudeModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/music" element={
-            user?.role === 'patient' ? <RelaxationMusicModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/tetris" element={
-            user?.role === 'patient' ? <TetrisTherapyModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/cbt" element={
-            user?.role === 'patient' ? <CBTModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/stress" element={
-            user?.role === 'patient' ? <StressManagementModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/art" element={
-            user?.role === 'patient' ? <ArtTherapyModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/exposure" element={
-            user?.role === 'patient' ? <ExposureTherapyModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/video" element={
-            user?.role === 'patient' ? <VideoTherapyModule /> : <Navigate to="/dashboard" />
-          } />
-          <Route path="/therapy-modules/act" element={
-            user?.role === 'patient' ? <ACTModule /> : <Navigate to="/dashboard" />
+
+          <Route path="/therapy-modules/:moduleId" element={
+            user?.role === 'patient' ? <TherapyModules /> : <Navigate to="/dashboard" />
           } />
           
           <Route path="/chatbot" element={
