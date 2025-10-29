@@ -73,7 +73,7 @@ function ReportsPage() {
 
     // Calculate revenue from therapist's completed bookings
     const totalRevenue = completedSessions.reduce((sum: number, booking: any) => {
-      const amount = parseFloat(booking.amount?.replace('$', '') || '0');
+      const amount = parseFloat(booking.amount?.replace(/[₹$]/g, '') || '0');
       return sum + amount;
     }, 0);
 
@@ -94,7 +94,7 @@ function ReportsPage() {
     const monthlyRevenue = thisMonthBookings
       .filter((b: any) => b.status === 'completed')
       .reduce((sum: number, booking: any) => {
-        const amount = parseFloat(booking.amount?.replace('$', '') || '0');
+        const amount = parseFloat(booking.amount?.replace(/[₹$]/g, '') || '0');
         return sum + amount;
       }, 0);
 
@@ -110,7 +110,7 @@ function ReportsPage() {
     const lastMonthRevenue = lastMonthBookings
       .filter((b: any) => b.status === 'completed')
       .reduce((sum: number, booking: any) => {
-        const amount = parseFloat(booking.amount?.replace('$', '') || '0');
+        const amount = parseFloat(booking.amount?.replace(/[₹$]/g, '') || '0');
         return sum + amount;
       }, 0);
 
@@ -161,7 +161,7 @@ function ReportsPage() {
       
       const completedThisMonth = monthBookings.filter((b: any) => b.status === 'completed');
       const revenueThisMonth = completedThisMonth.reduce((sum: number, booking: any) => {
-        const amount = parseFloat(booking.amount?.replace('$', '') || '0');
+        const amount = parseFloat(booking.amount?.replace(/[₹$]/g, '') || '0');
         return sum + amount;
       }, 0);
       
@@ -662,7 +662,7 @@ function ReportsPage() {
     },
     {
       title: 'Monthly Revenue',
-      value: `$${analytics.overview.monthlyRevenue.toLocaleString()}`,
+      value: `₹${analytics.overview.monthlyRevenue.toLocaleString()}`,
       change: analytics.overview.revenueGrowthRate >= 0
         ? `+${analytics.overview.revenueGrowthRate.toFixed(1)}% from last month`
         : `${analytics.overview.revenueGrowthRate.toFixed(1)}% from last month`,
